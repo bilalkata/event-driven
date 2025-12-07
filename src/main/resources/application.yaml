@@ -1,0 +1,25 @@
+spring:
+  application:
+    name: event-driven
+
+  cloud:
+    function:
+      definition: pageEventConsumer;pageEventSupplier;kStreamFunction
+    stream:
+      kafka:
+        streams:
+          binder:
+            configuration:
+              commit.interval.ms: 5000
+      bindings:
+        pageEventConsumer-in-0:
+          destination: T1
+        pageEventSupplier-out-0:
+          destination: T2
+          producer:
+            poller:
+              fixed-delay: 200
+        kStreamFunction-in-0:
+          destination: T2
+        kStreamFunction-out-0:
+          destination: T3
